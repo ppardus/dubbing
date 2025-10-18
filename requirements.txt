@@ -1,0 +1,9 @@
+fastapi
+python-dotenv
+uvicorn[standard]
+gradio
+pydub
+soundfile
+numpy
+TTS>=0.22.0
+azure-cognitiveservices-speech>=1.41.1
