@@ -19,9 +19,17 @@ class CoquiBackend:
         except Exception:
             pass
 
+        self.model_id = model_id
+        print(self.model_id)
         self.tts = TTS(model_name=model_id, progress_bar=False, gpu=use_gpu)
 
-    def synth_segment(self, text: str, reference_audio: Path, language: Optional[str] = "en", voice: Optional[str] = None) -> bytes:
+    def synth_segment(
+        self,
+        text: str,
+        reference_audio: Path,
+        language: Optional[str] = "en",
+        voice: Optional[str] = None
+    ) -> bytes:
         with tempfile.NamedTemporaryFile(suffix=".wav") as tmp:
             self.tts.tts_to_file(
                 text=text,
