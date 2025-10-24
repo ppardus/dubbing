@@ -20,14 +20,8 @@ class AzureTTSBackend:
     def synth_segment(
         self,
         text: str,
-        reference_audio: Path,                   # kept for parity; not used here
-        language: Optional[str] = "en-US",
-        voice: Optional[str] = "en-US-JennyNeural",
+        reference_audio: Path
     ) -> bytes:
-        if voice:
-            self.speech_config.speech_synthesis_voice_name = voice
-        elif language:
-            self.speech_config.speech_synthesis_language = language
         synthesizer = speechsdk.SpeechSynthesizer(self.speech_config, audio_config=None)
         result = synthesizer.speak_text_async(text).get()
         if result.reason != speechsdk.ResultReason.SynthesizingAudioCompleted:

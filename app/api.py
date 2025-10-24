@@ -55,9 +55,8 @@ async def synthesize(
         backend = get_backend(engine, model_id=model_id)
 
         if engine == "azure_vc":
-            locale = language or "en-US"
             target_voice = voice or "en-US-AvaMultilingualNeural"
-            wav_bytes = backend.convert(Path(tmp_path), target_voice=target_voice, locale=locale)
+            wav_bytes = backend.convert(Path(tmp_path))
             headers = {"X-Segments": "1", "X-Engine": engine, "Content-Disposition": "inline; filename=azure_vc.wav"}
             return StreamingResponse(io.BytesIO(wav_bytes), media_type="audio/wav", headers=headers)
 
@@ -65,14 +64,9 @@ async def synthesize(
         if not lines:
             raise HTTPException(400, "updated_transcript must contain at least one non-empty line")
 
-        if engine == "azure":
-            lang = language or "en-US"
-        else:
-            lang = (language or "en").split("-")[0]
-
         segments = []
         for seg_text in lines:
-            wav_b = backend.synth_segment(seg_text, tmp_path, language=lang, voice=voice)
+            wav_b = backend.synth_segment(seg_text, tmp_path)
             segments.append(wav_bytes_to_segment(wav_b))
 
         out_bytes = concat_with_gaps(segments, gap_ms=max(0, int(gap_ms or 0)))
